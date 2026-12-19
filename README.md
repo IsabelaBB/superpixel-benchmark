@@ -1,17 +1,19 @@
 # Superpixel Segmentation Review
 
-## Intrduction
+Benchmark code of the paper *"A comprehensive review and new taxonomy on superpixel segmentation"* (ACM Computing Surveys, 2024).
 
-Superpixel segmentation consists of partitioning images into regions composed of similar and connected pixels. Its methods have been widely used in many computer vision applications since it allows for reducing the workload, removing redundant information, and preserving regions with meaningful features. Due to the rapid progress in this area, the literature fails to catch up on more recent works among the compared ones and to categorize the methods according to all existing strategies. This repository allows to evaluate 20 strategies based on nine criteria: connectivity, compactness, delineation, control over the number of superpixels, color homogeneity, robustness, running time, stability, and visual quality. In [1] we provide a comprehensive review with new taxonomy for superpixel segmentation and revisit the recent and popular literature according to our taxonomy. Our experiments show the trends of each approach in pixel clustering and discuss individual trade-offs. 
+## Introduction
+
+Superpixel segmentation consists of partitioning images into regions composed of similar and connected pixels. Its methods have been widely used in many computer vision applications since it allows for reducing the workload, removing redundant information, and preserving regions with meaningful features. Due to the rapid progress in this area, the literature fails to catch up on more recent works among the compared ones and to categorize the methods according to all existing strategies. This repository allows evaluating 23 superpixel methods based on nine criteria: connectivity, compactness, delineation, control over the number of superpixels, color homogeneity, robustness, running time, stability, and visual quality. In our paper (see [Cite](#cite)), we provide a comprehensive review with a new taxonomy for superpixel segmentation and revisit the recent and popular literature according to our taxonomy. Our experiments show the trends of each approach in pixel clustering and discuss individual trade-offs.
 
 ## Superpixel methods
 
-We evaluated 23 superpixel methods (and a grid segmentation baseline) and provided the code for each in this repository in [methods](methods/). Be aware that we have adapted these codes to match our system setup, and the benchmark inputs and outputs. Some of these methods require a saliency map (ODISF and SICLE) or a contour prior map (SCALP) to compute superpixels. In [others](others/) folder, we provide the code of [U-2-Net](https://github.com/xuebinqin/U-2-Net) [2] and [Structured Edge Detection Toolbox](https://github.com/pdollar/edges) [3,4,5] to compute a saliency map and a contour prior map, repectively. The following Table presents the reference paper and code of each superpixel method. 
+We evaluated 23 superpixel methods (and a grid segmentation baseline) and provided the code for each in this repository in [methods](methods/). Be aware that we have adapted these codes to match our system setup, and the benchmark inputs and outputs. Some of these methods require a saliency map (ODISF and SICLE) or a contour prior map (SCALP) to compute superpixels. In [others](others/) folder, we provide the code of [U-2-Net](https://github.com/xuebinqin/U-2-Net) [2] and [Structured Edge Detection Toolbox](https://github.com/pdollar/edges) [3,4,5] to compute a saliency map and a contour prior map, respectively. The following Table presents the reference paper and code of each superpixel method. 
 
 | Method   | Ref. | Code link |
 |----------|------|-----------|
-| AINET      |[Paper](https://openaccess.thecvf.com/content/ICCV2021/html/Wang_AINet_Association_Implantation_for_Superpixel_Segmentation_ICCV_2021_paper.html)|[AINET](https://github.com/davidstutz/superpixel-benchmark)|[AINET]([https://github.com/davidstutz/superpixel-benchmark](https://github.com/YanFangCS/AINET))|
-| CRS      |[Paper](https://doi.org/10.1007/978-3-642-40395-8_21)|[CRS](https://github.com/davidstutz/superpixel-benchmark)|[CRS](https://github.com/davidstutz/superpixel-benchmark)|
+| AINET      |[Paper](https://openaccess.thecvf.com/content/ICCV2021/html/Wang_AINet_Association_Implantation_for_Superpixel_Segmentation_ICCV_2021_paper.html)|[AINET](https://github.com/YanFangCS/AINET)|
+| CRS      |[Paper](https://doi.org/10.1007/978-3-642-40395-8_21)|[CRS](https://github.com/davidstutz/superpixel-benchmark)|
 | DAL-HERS |[Paper](http://openaccess.thecvf.com/content/WACV2022/html/Peng_HERS_Superpixels_Deep_Affinity_Learning_for_Hierarchical_Entropy_Rate_Segmentation_WACV_2022_paper.html)|[DAL-HERS](https://github.com/hankuipeng/DAL-HERS)|
 | DISF     |[Paper](https://doi.org/10.1109/LSP.2020.3015433)|[DISF](https://github.com/LIDS-UNICAMP/ODISF)|
 | DRW      |[Paper](https://doi.org/10.1109/TIP.2020.2967583)|[DRW](https://github.com/zh460045050/DRW)|
@@ -23,10 +25,10 @@ We evaluated 23 superpixel methods (and a grid segmentation baseline) and provid
 | ISF      |[Paper](https://doi.org/10.1109/TIP.2019.2897941)|[ISF](https://www.ic.unicamp.br/afalcao/downloads.html)|
 | LNSNet   |[Paper](http://openaccess.thecvf.com/content/CVPR2021/html/Zhu_Learning_the_Superpixel_in_a_Non-Iterative_and_Lifelong_Manner_CVPR_2021_paper.html)|[LNSNet](https://github.com/zh460045050/LNSNet)|
 | LSC      |[Paper](http://openaccess.thecvf.com/content_cvpr_2015/html/Li_Superpixel_Segmentation_Using_2015_CVPR_paper.html)|[LSC](https://jschenthu.weebly.com/projects.html)|
-| ODISF    |[Paper](https://doi.org/10.1109/SIBGRAPI54419.2021.00054)|[OISF](https://github.com/LIDS-UNICAMP/ODISF)|
+| ODISF    |[Paper](https://doi.org/10.1109/SIBGRAPI54419.2021.00054)|[ODISF](https://github.com/LIDS-UNICAMP/ODISF)|
 | RSS      |[Paper](https://doi.org/10.1007/s11263-020-01352-9)|[RSS](https://github.com/dfchai/Rooted-Spanning-Superpixels)|
 | SCALP    |[Paper](https://doi.org/10.1016/j.cviu.2018.01.006)|[SCALP](https://github.com/rgiraud/scalp)|
-| SEEDS    |[Paper](https://doi.org/10.1007/978-3-642-33786-4_2),[Paper](https://doi.org/10.1007/s11263-014-0744-2)|[SEEDS](https://github.com/davidstutz/superpixel-benchmark)
+| SEEDS    |[Paper](https://doi.org/10.1007/978-3-642-33786-4_2),[Paper](https://doi.org/10.1007/s11263-014-0744-2)|[SEEDS](https://github.com/davidstutz/superpixel-benchmark)|
 | SH       |[Paper](https://doi.org/10.1109/TIP.2018.2836300)|[SH](https://github.com/semiquark1/boruvka-superpixel)|
 | SICLE    |[Paper](https://doi.org/10.1007/978-3-031-19897-7_21),[Paper](https://doi.org/10.48550/arXiv.2204.03533)|[SICLE](https://github.com/LIDS-UNICAMP/SICLE)|
 | SIN      |[Paper](https://doi.org/10.1007/978-3-030-89370-5_22)|[SIN](https://github.com/yuanqqq/SIN)|
@@ -37,15 +39,15 @@ We evaluated 23 superpixel methods (and a grid segmentation baseline) and provid
 ## Datasets
 
 We selected five datasets which impose different challenges for superpixel segmentation:
-[Birds](https://doi.org/10.1109/SIBGRAPI.2016.047) [6]; [Insects](https://doi.org/10.1109/SIBGRAPI.2016.047) [6]; [Sky](https://doi.org/10.1109/SIBGRAPI.2015.20) [7]; and [ECSSD](https://doi.org/10.1109/TPAMI.2015.2465960) [8]; [NYUV2](https://doi.org/10.1007/978-3-642-33715-4_54) [9]. Birds has 150 natural images of birds with thin and elongated objects’ parts. Similarly, Insects has 130 images of invertebrates with less texture on background regions. Sky has 60 images for sky segmentation with large homogeneous regions with subtle luminosity variations. The Extended Complex Scene Saliency Dataset (ECSSD) is composed of 1000 images with objects and backgrounds whose textures are complex. Finally, the NYUV2 dataset is composed of 1449 video sequences from several indoor scenes recorded by Microsoft Kinect. 
+[Birds](https://doi.org/10.1109/SIBGRAPI.2016.047) [6], [Insects](https://doi.org/10.1109/SIBGRAPI.2016.047) [6], [Sky](https://doi.org/10.1109/SIBGRAPI.2015.20) [7], [ECSSD](https://doi.org/10.1109/TPAMI.2015.2465960) [8], and [NYUV2](https://doi.org/10.1007/978-3-642-33715-4_54) [9]. Birds has 150 natural images of birds with thin and elongated objects’ parts. Similarly, Insects has 130 images of invertebrates with less texture on background regions. Sky has 60 images for sky segmentation with large homogeneous regions with subtle luminosity variations. The Extended Complex Scene Saliency Dataset (ECSSD) is composed of 1000 images with objects and backgrounds whose textures are complex. Finally, the NYUV2 dataset is composed of 1449 images from several indoor scenes recorded by Microsoft Kinect.
 
 ## Evaluation measures
 
-We assess connectivity, compactness, delineation, color homogeneity, robustness, running time, stability, control over the number of superpixels, and visual quality in superpixel segmentation methods. This repository contais our evaluation code ([evaluation](evaluation/README.md)) with five superpixel evaluation measures: Similarity between Image and Reconstruction from Superpixels (SIRS) [1], Boundary Recall (BR) [10], Explained Variation (EV) [11], Undersegmentation Error (UE) [12], and Compactness (CO) [13]. In addition, we provide code to assess running time, control over the number of superpixels, connectivity, and robustness. 
+We assess connectivity, compactness, delineation, color homogeneity, robustness, running time, stability, control over the number of superpixels, and visual quality in superpixel segmentation methods. This repository contains our evaluation code ([evaluation](evaluation/README.md)) with five superpixel evaluation measures: Similarity between Image and Reconstruction from Superpixels (SIRS) [1], Boundary Recall (BR) [10], Explained Variation (EV) [11], Undersegmentation Error (UE) [12], and Compactness (CO) [13]. In addition, we provide code to assess running time, control over the number of superpixels, connectivity, and robustness. 
 
 ## Requirements
 
-Please make sure your system have the following packages:
+Please make sure your system has the following packages:
 
 - OpenMP
 - OpenCV 4.5
@@ -58,35 +60,34 @@ Please make sure your system have the following packages:
 - Install Curl SSL: `apt-get install libcurl4-openssl-dev`
 - CImg: `apt-get install cimg-dev`
 
-This project was developed under Ubuntu operational system; therefore, it is NOT GUARANTEED to work properly in other systems (e.g. Windows and macOS).
+This project was developed under the Ubuntu operating system; therefore, it is NOT GUARANTEED to work properly in other systems (e.g. Windows and macOS).
 
-## Installing cuda on ubuntu
+## Installing CUDA on Ubuntu
 
-Cuda and the python pakages torch, torchvision, and torchaudio are required for the deep-based strategies. In ubuntu systems, the following instruction may help:
+CUDA and the Python packages torch, torchvision, and torchaudio are required for the deep-based strategies. On Ubuntu, the following steps may help:
 
 1) `pipenv install`
-2) Run `nvidia-smi` and copy the cuda version
-2) Run `pipenv shell`
-3) Find your version in https://pytorch.org/get-started/previous-versions
-4) Run the following command with your version. Example for cuda 10.1: `pip install ==1.8.1+cu101 torchvision==0.9.1+cu101 torchaudio==0.8.1 -f https://download.pytorch.org/whl/cu101/torch_stable.html`
-5) Test whether the installed version foud the cuda driver: `python3 -c "import torch; print(torch.cuda.is_available())"`
+2) Run `nvidia-smi` and copy the CUDA version
+3) Run `pipenv shell`
+4) Find your version in https://pytorch.org/get-started/previous-versions
+5) Run the following command with your version. Example for CUDA 10.1: `pip install torch==1.8.1+cu101 torchvision==0.9.1+cu101 torchaudio==0.8.1 -f https://download.pytorch.org/whl/cu101/torch_stable.html`
+6) Test whether the installed version found the CUDA driver: `python3 -c "import torch; print(torch.cuda.is_available())"`
 
 ## Compiling and Running
 
 - To **compile** all files: `bash make.sh`
-  - Every method that needs an executable file contains a _Makefile_ in its folder. `make.sh` just call each one and call the Makefile in evaluation folder.
+  - Every method that needs an executable file contains a _Makefile_ in its folder. `make.sh` calls each one and the Makefile in the evaluation folder.
 - [Scripts](Scripts/) has bash and python scripts to run saliency/contour maps ([others](Scripts/others/)), segmentation ([Segmentation](Scripts/Segmentation/)), and evaluation ([Evaluation](Scripts/Evaluation/)).
 - To run **segmentation**, execute `bash run_segmentation.sh` ([run_segmentation.sh](Scripts/Segmentation/run_segmentation.sh)).
     - The folder [Methods](Scripts/Segmentation/Methods) has scripts for each method.
     - One may specify the methods, datasets, directories and parameters in `run_segmentation.sh`.
-    - Similarly, one can generate segmentation for images with average blur or salt and peper noise. 
-- To generate **segmentation** for images with average blur or salt and peper **noise**:
+- To generate **segmentation** for images with average blur or salt and pepper **noise**:
   - Run `python3 add_noise.py` ([add_noise.py](Scripts/Evaluation/add_noise.py)) to generate noised images
   - Then, generate the segmentations by running `run_segmentation_robustness.sh` ([run_segmentation_robustness.sh](Scripts/Segmentation/run_segmentation_robustness.sh)).
   - One may specify the methods, datasets, directories and parameters in `run_segmentation_robustness.sh`.
 - To **evaluate**:
-  - Run `bash run_eval.sh` ([run_eval.sh](Scripts/Evaluation/run_eval.sh)) to assess BR, UE, SIRS, EV, CO, superpiixel connectivity, and the control over the superpixel number.
-  - Run `bash run_eval_robustness.sh` ([run_eval.sh](Scripts/Evaluation/run_eval_robustness.sh)) to assess BR, UE, SIRS, EV, CO, superpiixel connectivity, and the control over the superpixel number in the noised images.
+  - Run `bash run_eval.sh` ([run_eval.sh](Scripts/Evaluation/run_eval.sh)) to assess BR, UE, SIRS, EV, CO, superpixel connectivity, and the control over the superpixel number.
+  - Run `bash run_eval_robustness.sh` ([run_eval_robustness.sh](Scripts/Evaluation/run_eval_robustness.sh)) to assess BR, UE, SIRS, EV, CO, superpixel connectivity, and the control over the superpixel number in the noisy images.
   - Run `python3 eval_stability.py` ([eval_stability.py](Scripts/Evaluation/eval_stability.py)) to assess the stability of superpixel evaluation.
 
 ## System specifications
@@ -111,12 +112,12 @@ The authors thank the Conselho Nacional de Desenvolvimento Científico e Tecnol�
 
 ## Contact
 
-If you have any questions or faced an unexpected behavior (_e.g._ bugs) or sugestions, please feel free to contact through the following email address: [isabela.borlido@sga.pucminas.br](mailto:isabela.borlido@sga.pucminas.br)
+If you have any questions, suggestions, or faced an unexpected behavior (_e.g._ bugs), please feel free to contact through the following email address: [isabela.borlido@sga.pucminas.br](mailto:isabela.borlido@sga.pucminas.br)
 
 ## Cite
 If this work was useful for your research, please cite our paper:
 
-```
+```bibtex
 @article{10.1145/3652509,
 author = {Barcelos, Isabela Borlido and Bel\'{e}m, Felipe de Castro and Jo\~{a}o, Leonardo de Melo and Jr., Zenilton K. G. do Patroc\'{\i}nio and Falc\~{a}o, Alexandre Xavier and Guimar\~{a}es, Silvio Jamil Ferzoli},
 title = {A comprehensive review and new taxonomy on superpixel segmentation},
@@ -126,9 +127,9 @@ address = {New York, NY, USA},
 issn = {0360-0300},
 url = {https://doi.org/10.1145/3652509},
 doi = {10.1145/3652509},
-note = {Just Accepted},
 journal = {ACM Comput. Surv.},
-month = {mar}
+volume = {56},
+number = {8}
 }
 ```
 
@@ -160,3 +161,7 @@ month = {mar}
 
 [13] Alexander Schick, Mika Fischer, and Rainer Stiefelhagen. 2012. Measuring and evaluating the compactness of superpixels. In Proceedings of the 21st international conference on pattern recognition (ICPR2012). IEEE, 930–934.
 
+
+## License
+
+MIT. See [LICENSE.md](LICENSE.md).
